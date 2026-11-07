@@ -1,0 +1,46 @@
+# Generated from lib/emehcs_base.rb with RBS::Inline
+
+# EmehcsBase クラス
+class EmehcsBase
+  include EmehcsConst
+
+  include EmehcsPrim
+
+  attr_accessor stack: Array[expr?]
+
+  attr_reader env: Hash[String, Array[expr]]
+
+  attr_reader env_init: expr
+
+  # @rbs () -> void
+  def initialize: () -> void
+
+  # @rbs (Array[expr?]) { (expr) -> void } -> void
+  def run: (Array[expr?]) { (expr) -> void } -> void
+
+  private
+
+  # @rbs (untyped, untyped) -> untyped
+  def as_x: (untyped, untyped) -> untyped
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_p: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_if: (Integer) { (expr) -> void } -> void
+
+  # @rbs () -> untyped
+  def my_pop: () -> untyped
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_cond: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_cons: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_len: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_len_str: (Integer) { (expr) -> void } -> void
+end

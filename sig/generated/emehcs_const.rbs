@@ -1,0 +1,81 @@
+# Generated from lib/emehcs_const.rb with RBS::Inline
+
+# EmehcsConst モジュール
+module EmehcsConst
+  class I < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class B < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class SepF < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class SepV < Struct[untyped]
+    attr_accessor val(): untyped
+
+    attr_accessor mode(): untyped
+
+    def self.new: (?untyped val, ?untyped mode) -> instance
+                | (?val: untyped, ?mode: untyped) -> instance
+  end
+
+  class S < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class Op1 < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class Op2 < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class LD < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  class L < Struct[untyped]
+    attr_accessor val(): untyped
+
+    def self.new: (?untyped val) -> instance
+                | (?val: untyped) -> instance
+  end
+
+  READLINE_HIST_FILE: ::String
+
+  PRELUDE_FILE: ::String
+
+  EMEHCS_VERSION: ::String
+
+  PRIM_FUNC_TBL: untyped
+
+  def self.deep_copy: (untyped arr) -> untyped
+end
+
+type expr = EmehcsConst::I | EmehcsConst::B | EmehcsConst::SepF | EmehcsConst::SepV | EmehcsConst::S | EmehcsConst::Op1 | EmehcsConst::Op2 | EmehcsConst::LD | EmehcsConst::L

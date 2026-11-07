@@ -1,0 +1,34 @@
+# Generated from lib/emehcs_prim.rb with RBS::Inline
+
+# EmehcsPrim モジュール
+module EmehcsPrim
+  include EmehcsConst
+
+  private
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_2up: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_sample: (Integer) { (expr) -> void } -> void
+
+  # !! (get element at index: list !! index)
+  # スタック上では [list, index] の順で積まれていると仮定
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_get: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_get_str: (Integer) { (expr) -> void } -> void
+
+  # !+= (add value to element at index: list !+= index value)
+  # 例: (mem mar 1 !+=) -> mem, mar, 1 がスタックに積まれ、!+= で pop
+  # !!と同様に、引数の評価順序を確認する必要があるが、ここでは仮に [list, index, value] とする
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_set_add: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_chr: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_error: (Integer) { (expr) -> void } -> void
+end

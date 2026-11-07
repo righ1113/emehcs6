@@ -1,0 +1,13 @@
+--, zdk :: [String] -> Int -> [String]
+(=out -> =x ->
+   let
+      ([True False]    sample) -> =is_d
+      ((3 x <)      is_d   &&) -> =is_k
+      ("zun"        out  cons) -> =z
+      ("doko"       out  cons) -> =d
+      ("ki-yo-shi!" d    cons) -> =k
+   case^
+      is_k -> k
+      is_d -> (0       d zdk)
+      True -> ((x 1 +) z zdk)) -> >zdk
+0 [] zdk

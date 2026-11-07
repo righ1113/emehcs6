@@ -1,0 +1,33 @@
+--, move_pc :: String -> Int -> Int -> Int -> String -> Int -> Int
+(=pro -> =i -> =stop -> =sign -> =brk -> =d ->
+   let
+      (pro i                                                 !!+s) -> =q
+      ((d 0 ==) (q brk ==)                                     &&) -> =is_return
+      (in d True (d sign -) (q "}" ==) (d sign +) (q "{" ==) case) -> =d2
+   case^
+      is_return   -> i
+      (i stop ==) -> ("_edge!" error)
+      True        -> (d2 brk sign stop (i sign +) pro move_pc)) -> >move_pc
+
+--, bf :: [String] -> Int -> [Int] -> Int -> String -> [String]
+(=out -> =pc -> =mem -> =mar -> =pro ->
+   let
+      ((pro len+s) 1                     -) -> =maxpc
+      (pro pc                         !!+s) -> =op
+      (mem mar                          !!) -> =mem_v
+      (0 "{" -1 0     (pc 1 -) pro move_pc) -> >move_pc2
+      (0 "}"  1 maxpc (pc 1 +) pro move_pc) -> >move_pc1
+      ((mem_v chr) out                cons) -> =ouv
+   case^
+      (pc maxpc ==)                  ->                                          out
+      ( op ">"  ==)                  -> (pro (mar 1 +)  mem             (pc 1 +) out bf)
+      ( op "<"  ==)                  -> (pro (mar 1 -)  mem             (pc 1 +) out bf)
+      ( op "+"  ==)                  -> (pro  mar      (mem mar  1 !+=) (pc 1 +) out bf)
+      ( op "_"  ==)                  -> (pro  mar      (mem mar -1 !+=) (pc 1 +) out bf)
+      ( op "."  ==)                  -> (pro  mar       mem             (pc 1 +) ouv bf)
+      ((op "{"  ==) (mem_v 0 ==) &&) -> (pro  mar       mem             move_pc1 out bf)
+      ((op "}"  ==) (mem_v 0 !=) &&) -> (pro  mar       mem             move_pc2 out bf)
+      True                           -> (pro  mar       mem             (pc 1 +) out bf)) -> >bf
+
+"++++++++{>++++{>++>+++>+++>+<<<<_}>+>+>_>>+{<}<_}>>.>___.+++++++..+++.>>.<_.<.+++.______.________.>>+.>++."
+   0 [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0] 0 [] bf

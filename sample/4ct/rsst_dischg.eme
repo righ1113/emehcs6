@@ -1,0 +1,50 @@
+--, dCore :: Int -> ax -> [Int] -> Int -> Int -> Int -> Error | Bool
+(=deg -> =ax -> =s -> =maxch -> =pos -> =depth ->
+   let
+      (s 0 0 0                              sub1) -> =force_allow -- 1. cp forced and permit rules, allow, force, s
+      (force_allow 0                          !!) -> =force
+      (force_allow 1                          !!) -> =allow
+      ((allow force +)                   maxch <) -> =b3          -- 3. check if inequality holds
+      ((maxch force <)             reducible? &&) -> >b4          -- 4. check reducibility
+      (depth pos maxch s allow force ax deg sub5) -> >b5          -- 5.
+   case^
+      b3   -> True
+      b4   -> True
+      b5   -> True
+      True -> ("Unexpected error 101" error)) -> >dCore
+
+--, sub1 :: Int -> Int -> Int -> [Int] -> [Int]
+(=i -> =force -> =allow -> =s ->
+   let
+      (pout.value[i])                               -> =pv
+      (s allow force                  (i 1 +) sub1) -> >loop
+      (98 (s i !!)                               <) -> =b1
+      (0 (.oletForced deg ax pout i pout.xx[i]) !=) -> >b4
+      (0 (.oletPermit deg ax pout i pout.xx[i]) ==) -> >b5
+   case^
+      b1             -> (force       (allow [] cons) cons)
+      (0 (s i !!) <) -> ( s           allow (pv force +) (i 1 +) sub1)
+      ((s i !!) 0 <) -> loop
+      b4             -> ((s[i] <-  1) allow (pv force +) (i 1 +) sub1)
+      b5             -> ((s[i] <- -1) allow     force    (i 1 +) sub1)
+      (0 pv <)       -> ( s (pv allow +)        force    (i 1 +) sub1)
+      True           -> loop) -> >sub1
+
+--, sub5 :: Int -> ax0 -> Int -> Int -> [Int] -> Int -> Int -> Int -> Error | Bool
+(=deg -> =ax0 -> =force -> =allow0 -> =s0 -> =maxch -> =pos -> =depth ->
+   let
+      ()                                                   -> =ax
+      ()                                                   -> =good
+      ()                                                   -> =sPrime
+      (depth (pos 1 +) maxch s0 allow0 force ax0 deg sub5) -> >loop
+      (98 (s0 pos !!)                                   <) -> =b1
+      ((s[pos] 0 !=) (pout.value[pos] 0 <)             ||) -> =b2
+      ((ax.upp[ax.lev][p]) (ax.low[ax.lev][p])          <) -> =b3
+      ((allow0 force +) maxch                           <) -> =b5
+   case^
+      b1   -> False
+      b2   -> loop                                              -- continue
+      b3   -> ("Unexpected error 321" error)                    -- accepting positioned outlet PO, computing ax
+      good -> ((depth 1 +) (pos 1 +) maxch sPrime ax deg dCore) -- Check if a previously rejected positioned outlet is force to apply
+      b5   -> True                                              -- ★★★ ここから脱出するしかない
+      True -> loop) -> >sub5

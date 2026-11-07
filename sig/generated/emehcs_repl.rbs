@@ -1,0 +1,13 @@
+# Generated from lib/emehcs_repl.rb with RBS::Inline
+
+# EmehcsRepl クラス
+class EmehcsRepl
+  # @rbs (Emehcs) -> void
+  def initialize: (Emehcs) -> void
+
+  # @rbs () -> EmehcsRepl
+  def prelude: () -> EmehcsRepl
+
+  # @rbs () -> void
+  def repl: () -> void
+end

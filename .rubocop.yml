@@ -1,0 +1,53 @@
+AllCops:
+  TargetRubyVersion: 4.0
+  NewCops: enable
+
+PStyle/Semicolon:
+  Enabled: false
+
+Layout/ExtraSpacing:
+  Enabled: false
+
+Naming/MethodParameterName:
+  Enabled: false
+
+MethodLength:
+  CountComments: false
+  Max: 45
+
+Metrics/BlockLength:
+  CountComments: false
+  Max: 45
+
+Layout/EmptyLineAfterGuardClause:
+  Enabled: false
+
+Metrics/AbcSize:
+  Max: 177
+
+CyclomaticComplexity:
+  Max: 50
+
+PerceivedComplexity:
+  Max: 50
+
+Layout/IndentationWidth:
+  Width: 3
+
+Style/ParallelAssignment:
+  Enabled: false
+
+Layout/HashAlignment:
+  Enabled: false
+
+Lint/AmbiguousOperator:
+  Enabled: false
+
+Style/RedundantBegin:
+  Enabled: false
+
+Layout/LeadingCommentSpace:
+  Enabled: false
+
+Layout/SpaceAroundOperators:
+  Enabled: false

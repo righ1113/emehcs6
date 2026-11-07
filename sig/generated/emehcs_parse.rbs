@@ -1,0 +1,12 @@
+# Generated from lib/emehcs_parse.rb with RBS::Inline
+
+# EmehcsParse クラス
+class EmehcsParse
+  include EmehcsConst
+
+  # @rbs (String) -> Array[expr]
+  def self.parse: (String) -> Array[expr]
+
+  # @rbs (Array[String], Array[expr]) -> Array[expr]
+  def self.parse_sub: (Array[String], Array[expr]) -> Array[expr]
+end

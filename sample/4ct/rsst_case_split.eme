@@ -1,0 +1,44 @@
+-- module DiLibCaseSplit( caseSplit1, caseSplit2 ) where
+-- import CoLibCConst               ( TpPosout, TpCond, TpAxle, infty )
+-- import Control.Arrow             ( (<<<) )
+-- import Control.Lens              ( (&), (^?!), (.~), Ixed(ix) )
+-- import Data.List                 ( find )
+-- import Data.Maybe                ( isNothing )
+
+--, case_split1 :: TpCond -> TpAxle -> Int -> Int -> TpAxle
+(=_ -> =(low, upp, lev) -> =n -> =m ->
+   let
+      (low & ix (lev + 1) .~ (low ^?! ix lev)) -> =low2
+      (upp & ix (lev + 1) .~ (upp ^?! ix lev)) -> =upp2
+      ((low2 ^?! ix lev) ^?! ix n)             -> =aLowN
+      ((upp2 ^?! ix lev) ^?! ix n)             -> =aUppN
+   case^
+      ((m > 0) &&     (aLowN >= m || m > aUppN))   -> ("Invalid lower bound in condition" error)
+      ((m > 0) && not (aLowN >= m || m > aUppN))   -> (low2 & (ix (lev + 1) <<< ix n) .~ m ,upp2 & (ix lev <<< ix n) .~ (m - 1) ,lev + 1) -- new lower bound
+      ((m <= 0) &&    (aLowN > -m || -m >= aUppN)) -> ("Invalid upper bound in condition" error)
+      True                                         -> (low2 & (ix lev <<< ix n) .~ (1 - m) ,upp2 & (ix (lev + 1) <<< ix n) .~ (-m) ,lev + 1) -- new upper bound
+) -> >case_split1
+
+-- loop1 :: Int -> ([[Int]], [[Int]], [[Int]]) -> ([[Int]], [[Int]], [[Int]])
+(=i -> =(pos0, low0, upp0) ->
+   let
+      (pos0 & (ix nosym <<< ix i) .~ (nn !! i) ) -> =pos2
+      (low0 & (ix nosym <<< ix i) .~ (mm !! i) ) -> =low1
+      (low0 & (ix nosym <<< ix i) .~ 5         ) -> =low2
+      (upp0 & (ix nosym <<< ix i) .~ infty     ) -> =upp1
+      (upp0 & (ix nosym <<< ix i) .~ -(mm !! i)) -> =upp2
+   case^
+      (lev i <)     -> [pos0, low0, upp0]
+      (mm !! i > 0) -> ([pos2, low1, upp1] (i + 1) loop1)
+      True          -> ([pos2, low2, upp2] (i + 1) loop1)) -> >loop1
+--, case_split2 :: TpCond -> TpAxle -> Int -> TpPosout -> Int -> Int -> (TpPosout, Int)
+(=(nn, mm) -> =(_, _, lev) -> =deg -> =sym@(symNum, symNol, symVal, symPos, symLow, symUpp) -> =nosym -> =lineno ->
+   let
+      (find (`notElem` [1..(2 * deg)]) (take (lev+1) nn)) -> =bad -- good : 更新する
+      (symNum & ix nosym .~ lineno)                       -> =num
+      (symVal & ix nosym .~ 1)                            -> =val
+      (symNol & ix nosym .~ (lev + 1))                    -> =nol
+      ((symPos, symLow, symUpp) 0                  loop1) -> =(pos, low, upp)
+   case^
+      isNothing bad -> ((num, nol, val, pos, low, upp), nosym + 1)
+      True          -> (sym, nosym)) -> >case_split2

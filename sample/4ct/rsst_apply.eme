@@ -1,0 +1,25 @@
+-- {-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
+-- {-# HLINT ignore "Use head" #-}
+-- module DiLibApply( chkApply ) where
+-- import CoLibCConst ( TpAxle, TpPosout, getPosoutI, outletForced, reflForced )
+-- import Data.List   ( elemIndex )
+-- import Data.Maybe  ( fromJust )
+-- import Debug.Trace (trace)
+
+--, chk_apply :: [String] -> TpAxle -> TpPosout -> Int -> Int -> Error | String
+(=str -> =(low, upp, lev) -> =posout@(number, nolines, _, _, _, _) -> =nosym -> =deg ->
+   let
+      (map read str :: [Int])              -> =xs
+      (xs !! 0)                            -> =k
+      (xs !! 1)                            -> =epsi
+      (xs !! 2)                            -> =level
+      (xs !! 3)                            -> =line
+      ((fromJust . elemIndex line) number) -> =i
+   case^
+      k < 0 || k > head (low !! lev) || epsi < 0 || epsi > 1                         -> ("Illegal symmetry"           error)
+      i >= nosym                                                                     -> ("No symmetry as requested"   error)
+      nolines !! i != level + 1                                                      -> ("Level mismatch"             error)
+      (epsi == 0 && oletForced (low!!lev, upp!!lev) (getPI posout i) (k+1) deg != 1) -> ("Invalid symmetry"           error)
+      (epsi != 0 && refl_force (low!!lev, upp!!lev) (getPI posout i) (k+1) deg != 1) -> ("Invalid reflected symmetry" error)
+      True                                                                           -> "checkSymmetry OK."
+) -> >chk_apply

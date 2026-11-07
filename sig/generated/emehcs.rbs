@@ -1,0 +1,18 @@
+# Generated from lib/emehcs.rb with RBS::Inline
+
+# Emehcs クラス
+class Emehcs < EmehcsBase
+  # @rbs () -> void
+  def initialize: () -> void
+
+  # @rbs (Array[expr]) { (expr) -> void } -> void
+  def run: (Array[expr]) { (expr) -> void } -> void
+
+  private
+
+  # @rbs (expr?, Array[expr], untyped) { (expr) -> void } -> void
+  def run_sub: (expr?, Array[expr], untyped) { (expr) -> void } -> void
+
+  # @rbs (Array[expr], untyped, Integer, untyped) { (expr) -> void } -> void
+  def run_sub_sep: (Array[expr], untyped, Integer, untyped) { (expr) -> void } -> void
+end
