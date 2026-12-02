@@ -47,6 +47,7 @@ class EmehcsBase
             in 4 then yield B.new((as_x B, ix) || (as_x B, iy))
             in 5 then yield B.new((as_x B, ix) && (as_x B, iy))
             in 6 then yield B.new(ix != iy)
+            in 7 then yield I.new((as_x I, iy) % (as_x I, ix))
             else raise "no n. #{n}"
             end
          end
@@ -116,6 +117,24 @@ class EmehcsBase
       run [@stack.pop] do |str|
          ret = I.new(as_x(S, str).length)
          yield ret
+      end
+   end
+
+   # @rbs (Integer) { (expr) -> void } -> void
+   def prim_func_car(_, &)
+      run [stack.pop] do |list_expr|
+         list_val = as_x(LD, list_expr)
+         ret      = list_val[0]
+         yield ret
+      end
+   end
+
+   # @rbs (Integer) { (expr) -> void } -> void
+   def prim_func_cdr(_, &)
+      run [stack.pop] do |list_expr|
+         list_val = as_x(LD, list_expr)
+         ret      = list_val[1..]
+         yield LD.new(ret)
       end
    end
 end

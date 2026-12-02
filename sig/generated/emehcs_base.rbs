@@ -43,4 +43,10 @@ class EmehcsBase
 
   # @rbs (Integer) { (expr) -> void } -> void
   def prim_func_len_str: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_car: (Integer) { (expr) -> void } -> void
+
+  # @rbs (Integer) { (expr) -> void } -> void
+  def prim_func_cdr: (Integer) { (expr) -> void } -> void
 end
