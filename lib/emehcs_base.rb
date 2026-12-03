@@ -47,7 +47,7 @@ class EmehcsBase
             in 4 then yield B.new((as_x B, ix) || (as_x B, iy))
             in 5 then yield B.new((as_x B, ix) && (as_x B, iy))
             in 6 then yield B.new(ix != iy)
-            in 7 then yield I.new((as_x I, iy) % (as_x I, ix))
+            in 7 then yield I.new((as_x I, ix) % (as_x I, iy))
             else raise "no n. #{n}"
             end
          end
