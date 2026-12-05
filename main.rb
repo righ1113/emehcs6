@@ -23,7 +23,16 @@ class TailCall < Emehcs
                @first = true
                value
             else
-               proc { super(*args) }
+               captured_env = @env
+               proc do
+                  previous_env = @env
+                  self.env = captured_env
+                  begin
+                     super(*args)
+                  ensure
+                     self.env = previous_env
+                  end
+               end
             end
          end
       DEF

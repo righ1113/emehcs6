@@ -67,6 +67,26 @@ module EmehcsConst
                 | (?val: untyped) -> instance
   end
 
+  # Lexical environment frame.
+  class Environment
+    attr_reader parent: Environment?
+
+    attr_reader bindings: Hash[String, Array[expr]]
+
+    # @rbs (?Environment parent) -> void
+    def initialize: (?Environment parent) -> void
+  end
+
+  # Function body with its defining environment.
+  class Closure
+    attr_reader val: Array[expr]
+
+    attr_reader env: Environment
+
+    # @rbs (Array[expr], Environment) -> void
+    def initialize: (Array[expr], Environment) -> void
+  end
+
   READLINE_HIST_FILE: ::String
 
   PRELUDE_FILE: ::String
@@ -78,4 +98,4 @@ module EmehcsConst
   def self.deep_copy: (untyped arr) -> untyped
 end
 
-type expr = EmehcsConst::I | EmehcsConst::B | EmehcsConst::SepF | EmehcsConst::SepV | EmehcsConst::S | EmehcsConst::Op1 | EmehcsConst::Op2 | EmehcsConst::LD | EmehcsConst::L
+type expr = EmehcsConst::I | EmehcsConst::B | EmehcsConst::SepF | EmehcsConst::SepV | EmehcsConst::S | EmehcsConst::Op1 | EmehcsConst::Op2 | EmehcsConst::LD | EmehcsConst::L | EmehcsConst::Closure

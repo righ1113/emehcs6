@@ -15,4 +15,16 @@ class Emehcs < EmehcsBase
 
   # @rbs (Array[expr], untyped, Integer, untyped) { (expr) -> void } -> void
   def run_sub_sep: (Array[expr], untyped, Integer, untyped) { (expr) -> void } -> void
+
+  # @rbs (String) -> Array[expr]?
+  def lookup_env: (String) -> Array[expr]?
+
+  # @rbs (EmehcsConst::Closure) { (expr) -> void } -> void
+  def run_closure: (EmehcsConst::Closure) { (expr) -> void } -> void
+
+  # @rbs (EmehcsConst::Closure, Array[EmehcsConst::SepV | EmehcsConst::SepF], Array[expr]) { (expr) -> void } -> void
+  def evaluate_closure_arguments: (EmehcsConst::Closure, Array[EmehcsConst::SepV | EmehcsConst::SepF], Array[expr]) { (expr) -> void } -> void
+
+  # @rbs (EmehcsConst::Closure, Array[EmehcsConst::SepV | EmehcsConst::SepF], Array[expr]) { (expr) -> void } -> void
+  def run_closure_body: (EmehcsConst::Closure, Array[EmehcsConst::SepV | EmehcsConst::SepF], Array[expr]) { (expr) -> void } -> void
 end

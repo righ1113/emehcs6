@@ -19,6 +19,10 @@ Metrics/BlockLength:
   CountComments: false
   Max: 45
 
+Metrics/ClassLength:
+  CountComments: false
+  Max: 150
+
 Layout/EmptyLineAfterGuardClause:
   Enabled: false
 

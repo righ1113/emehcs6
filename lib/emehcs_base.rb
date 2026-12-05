@@ -10,13 +10,13 @@ class EmehcsBase
    include EmehcsPrim
 
    attr_accessor :stack    #: Array[expr?]
-   attr_reader   :env      #: Hash[String, Array[expr]]
+   attr_accessor :env      #: EmehcsConst::Environment
    attr_reader   :env_init #: expr
 
    # @rbs () -> void
    def initialize
       @stack    = []
-      @env      = Hash.new { |h, k| h[k] = [] }
+      @env      = Environment.new
       @env_init = B.new('in')
    end
 

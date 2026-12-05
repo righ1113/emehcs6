@@ -11,7 +11,8 @@
 #      EmehcsConst::Op1  |
 #      EmehcsConst::Op2  |
 #      EmehcsConst::LD   |
-#      EmehcsConst::L
+#      EmehcsConst::L    |
+#      EmehcsConst::Closure
 
 # EmehcsConst モジュール
 module EmehcsConst
@@ -24,6 +25,30 @@ module EmehcsConst
    Op2  = Struct.new(:val)
    LD   = Struct.new(:val)
    L    = Struct.new(:val)
+   # Lexical environment frame.
+   class Environment
+      attr_reader :parent   #: Environment?
+      attr_reader :bindings #: Hash[String, Array[expr]]
+
+      # @rbs (?Environment parent) -> void
+      def initialize(parent = nil)
+         @parent   = parent
+         @bindings = Hash.new { |hash, name| hash[name] = [] }
+      end
+   end
+
+   # Function body with its defining environment.
+   class Closure
+      attr_reader :val #: Array[expr]
+      attr_reader :env #: Environment
+
+      # @rbs (Array[expr], Environment) -> void
+      def initialize(val, env)
+         @val = val
+         @env = env
+      end
+   end
+
    READLINE_HIST_FILE = './data/.readline_history'
    PRELUDE_FILE       = './data/prelude.eme'
    EMEHCS_VERSION     = 'emehcs(Ruby) version 0.4.0'
