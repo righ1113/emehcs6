@@ -1,27 +1,3 @@
---, reverse :: [a] -> [a]
-(=out -> =inp ->
-   ((inp cdr) ((inp car) out cons) reverse0)
-      out
-         ([] inp ==) ?) -> >reverse0
-([] reverse0) -> >reverse
-
---, map :: (a -> b) -> [a] -> [b]
-(=out2 -> >f -> =inp ->
-   let
-      ((inp car)   f) -> >ret
-      (inp       cdr) -> =ic
-      (ret out2 cons) -> >oc
-   in
-      (ic f oc map0) (out2 reverse) ([] inp ==) ?) -> >map0
-([] map0) -> >map
-
---, range :: Int -> Int -> Int -> [Int]
-(=out -> =step -> =stop -> =start ->
-   ((start step +) stop step (start out cons) range0)
-      (out reverse)
-         (stop start <) ?) -> >range0
-([] range0) -> >range
-
 --, fb :: Int -> Int / String
 (=x ->
    case^

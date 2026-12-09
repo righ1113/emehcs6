@@ -43,5 +43,5 @@ end
 if __FILE__ == $PROGRAM_NAME
    emehcs = TailCall.new(:run)
    repl   = EmehcsRepl.new(emehcs)
-   repl.repl
+   repl.prelude.repl
 end
