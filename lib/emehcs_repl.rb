@@ -4,6 +4,7 @@
 require 'readline'
 require './lib/emehcs_const'
 require './lib/emehcs_parse'
+require_relative '../coron_to_eme'
 
 # EmehcsRepl クラス
 class EmehcsRepl
@@ -47,10 +48,10 @@ class EmehcsRepl
             end
             prompt = input.chomp
             if prompt[0..7] == 'loadFile'
-               codes = []
-               File.open(prompt[9..], 'r', encoding: Encoding::UTF_8) do |f|
-                  codes = f.read.split('|')
-               end
+               path = prompt.sub(/\AloadFile\s*/, '').strip
+               source = File.read(path, encoding: Encoding::UTF_8)
+               source = CoronToEme.transpile(source) if File.extname(path) == '.coron'
+               codes = source.split('|')
                codes.each do |c|
                   @emehcs_obj.run(EmehcsParse.parse(c)) do |x|
                      puts x.to_s

@@ -2,7 +2,7 @@
 
 --, ack :: Int -> Int -> Int
 ack = (m: (n: (
-   let:  k = ack (n-1) m,
+   let : k = ack (n-1) m,
    m==0: n+1,
    n==0: ack 1 (m-1),
    True: ack k (m-1) )))
@@ -10,10 +10,10 @@ ack = (m: (n: (
 --, fb :: Int -> Int / String
 fb = (x: (
    x%15==0: "FizzBuzz",
-   x%3==0:  "Fizz",
-   x%5==0:  "Buzz",
-   True:    x))
+   x% 3==0: "Fizz",
+   x% 5==0: "Buzz",
+   True   : x))
 
-ack 4 3 | -- => 125
+ack 4 3 -- => 125
 
 map fb (1:30:1)
