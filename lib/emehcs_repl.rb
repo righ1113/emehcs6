@@ -4,7 +4,7 @@
 require 'readline'
 require './lib/emehcs_const'
 require './lib/emehcs_parse'
-require_relative '../coron_to_eme'
+require './lib/coron_to_eme'
 
 # EmehcsRepl クラス
 class EmehcsRepl
