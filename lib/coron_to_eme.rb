@@ -9,8 +9,10 @@ class CoronToEme
   Unary = Struct.new(:op, :value)
   Binary = Struct.new(:op, :left, :right)
   Apply = Struct.new(:function, :arguments)
+  Index = Struct.new(:collection, :index)
+  MapLiteral = Struct.new(:pairs)
   Lambda = Struct.new(:parameters, :body)
-  Binding = Struct.new(:name, :value)
+  Binding = Struct.new(:name, :value, :mode)
   Let = Struct.new(:bindings, :body)
   Branch = Struct.new(:condition, :value)
   Case = Struct.new(:branches)
@@ -183,6 +185,7 @@ class CoronToEme
     private
 
     def parse_rest(left, min_precedence)
+      left = parse_postfix(left)
       while (operator = peek)
         break unless operator.type == :operator
 
@@ -192,6 +195,7 @@ class CoronToEme
         consume
         right = parse_expression(precedence + 1)
         left = CoronToEme::Binary.new(operator.text, left, right)
+        left = parse_postfix(left)
       end
 
       adjacent = []
@@ -208,6 +212,16 @@ class CoronToEme
         end
       end
       left
+    end
+
+    def parse_postfix(expression)
+      while peek&.type == :lbracket
+        consume(:lbracket)
+        index = parse_expression
+        consume(:rbracket)
+        expression = CoronToEme::Index.new(expression, index)
+      end
+      expression
     end
 
     def precedence_for(operator)
@@ -275,34 +289,70 @@ class CoronToEme
         end
       end
 
+      return parse_map_literal(items) if map_literal_start?(items)
+
       parse_commas(items)
+    end
+
+    def map_literal_start?(items)
+      first = items.first
+      first && first.first&.type == :string && split_top_level_in(first, :colon).length == 2
+    end
+
+    def parse_map_literal(items)
+      pairs = []
+      index = 0
+      while index < items.length
+        item = items[index]
+        colon = split_top_level_in(item, :colon)
+        if colon.length == 2
+          pairs << [Parser.new(colon[0]).parse, Parser.new(colon[1]).parse]
+          index += 1
+        elsif item.length == 1 && item.first.type == :string && items[index + 1]
+          pairs << [Parser.new(item).parse, Parser.new(items[index + 1]).parse]
+          index += 2
+        else
+          raise ArgumentError, "invalid map entry: #{item.map(&:text).join(' ')}"
+        end
+      end
+      CoronToEme::MapLiteral.new(pairs)
     end
 
     def parse_commas(items)
       bindings = []
       branches = []
+      let_mode = false
 
       items.each do |item|
         next if item.empty?
 
         colon = split_top_level_in(item, :colon)
+        if colon.length >= 2 && colon.first.map(&:text) == ['let']
+          let_mode = true
+          binding_tokens = item.drop_while { |token| token.type != :colon }.drop(1)
+          binding = parse_let_binding(binding_tokens)
+          bindings << binding if binding
+          next
+        end
+
         if colon.length == 2
           left = colon[0]
           next if colon[1].empty?
 
+          if let_mode && left.length == 1 && left.first.type == :name &&
+             !%w[True False].include?(left.first.text)
+            binding = parse_let_binding(item)
+            if binding
+              bindings << binding
+              next
+            end
+          end
+
+          let_mode = false
           right_tokens = colon[1]
           right = Parser.new(right_tokens).parse
-          let_binding = left.first&.text == 'let'
-          if let_binding
-            binding_parser = Parser.new(right_tokens)
-            binding_node = binding_parser.parse
-            if binding_node.is_a?(CoronToEme::Binary) && binding_node.op == '='
-              bindings << CoronToEme::Binding.new(binding_node.left.name, binding_node.right)
-            end
-          else
-            condition = Parser.new(left).parse
-            branches << CoronToEme::Branch.new(condition, right)
-          end
+          condition = Parser.new(left).parse
+          branches << CoronToEme::Branch.new(condition, right)
         elsif item.length == 1
           next
         else
@@ -318,6 +368,18 @@ class CoronToEme
              end
       body = CoronToEme::Let.new(bindings, body) unless bindings.empty?
       body || Literal.new(nil)
+    end
+
+    def parse_let_binding(tokens)
+      colon = split_top_level_in(tokens, :colon)
+      if colon.length == 2 && colon[0].length == 1 && colon[0][0].type == :name
+        return CoronToEme::Binding.new(colon[0][0].text, Parser.new(colon[1]).parse, :value)
+      end
+
+      node = Parser.new(tokens).parse
+      if node.is_a?(CoronToEme::Binary) && node.op == '=' && node.left.is_a?(CoronToEme::Name)
+        CoronToEme::Binding.new(node.left.name, node.right, :function)
+      end
     end
 
     def split_top_level(type)
@@ -407,6 +469,8 @@ class CoronToEme
       op = node.op == '%' ? 'mod' : node.op
       "(#{emit(node.left)} #{emit(node.right)} #{op})"
     when Apply
+      return "[#{node.arguments.map { |argument| emit(argument) }.join(' ')}]" if node.function.name == 'list'
+
       if node.function.name == 'map' && node.arguments.length == 2
         function = emit(node.arguments[0])
         input = emit(node.arguments[1])
@@ -414,6 +478,13 @@ class CoronToEme
       end
       arguments = node.arguments.map { |argument| emit(argument) }.join(' ')
       "(#{arguments} #{node.function.name})"
+    when Index
+      return emit_map_lookup(node.collection, node.index) if node.collection.is_a?(MapLiteral)
+
+      "(#{emit(node.collection)} #{emit(node.index)} !!)"
+    when MapLiteral
+      entries = node.pairs.flat_map { |key, value| [emit(key), emit(value)] }
+      "[#{entries.join(' ')}]"
     when Lambda
       parameters = node.parameters.dup
       body = node.body
@@ -424,7 +495,10 @@ class CoronToEme
       parameters = parameters.map { |parameter| "=#{parameter} ->" }.join(' ')
       "(#{parameters} #{emit(body)})"
     when Let
-      bindings = node.bindings.map { |binding| "#{emit(binding.value)} -> >#{binding.name}" }.join("\n")
+      bindings = node.bindings.map do |binding|
+        marker = binding.mode == :value ? '=' : '>'
+        "#{emit(binding.value)} -> #{marker}#{binding.name}"
+      end.join("\n")
       body = emit(node.body)
       ["let", bindings, body].reject(&:empty?).join("\n")
     when Case
@@ -435,6 +509,14 @@ class CoronToEme
     else
       raise ArgumentError, "cannot emit #{node.class}"
     end
+  end
+
+  def emit_map_lookup(map, index)
+    branches = map.pairs.map do |key, value|
+      "(#{emit(index)} #{emit(key)} ==) -> #{emit(value)}"
+    end
+    branches << 'True -> ("map key not found" error)'
+    ["case^", *branches].join("\n")
   end
 end
 
